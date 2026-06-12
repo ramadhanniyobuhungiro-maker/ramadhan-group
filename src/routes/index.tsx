@@ -101,24 +101,34 @@ function ContactForm() {
 
 const slides = [
   {
+    image: '/hero-agriculture.jpg',
     gradient: 'linear-gradient(135deg, #0b3d1e 0%, #1e6f5c 50%, #0b2e1a 100%)',
     accent: '#4caf74',
     title: 'East African Premium Agricultural Products',
     desc: 'Exporting fresh avocados, pineapples and agricultural products from Burundi and Tanzania to international markets.',
   },
   {
+    image: '/hero-cocoa.jpg',
     gradient: 'linear-gradient(135deg, #3e1a00 0%, #7c3d0f 50%, #4a2000 100%)',
     accent: '#d4956a',
     title: 'Premium Cocoa Powder & Food Ingredients',
     desc: 'Cocoa powder produced from carefully selected cocoa beans sourced from Ivory Coast and Ghana, ensuring rich flavor, excellent color and consistent quality.',
   },
   {
+    gradient: 'linear-gradient(135deg, #1e3a5c 0%, #4a6b8a 50%, #243f5e 100%)',
+    accent: '#7eb8e0',
+    title: 'Dairy Ingredients & Milk Powders',
+    desc: 'Supplying Full Cream Milk Powder, Skimmed Milk Powder, Whey Powder and Demineralized Whey Powder for dairy, bakery, confectionery and food processing industries worldwide.',
+  },
+  {
+    image: '/hero-construction.jpg',
     gradient: 'linear-gradient(135deg, #0b1f3a 0%, #1e3a6e 50%, #0d2244 100%)',
     accent: '#5b9bd5',
     title: 'Turkish Construction Materials',
     desc: 'Export of elevators, rebar steel (Fer à Béton), concrete products and modern building materials from Türkiye to Africa and worldwide.',
   },
   {
+    image: '/hero-electrical.jpg',
     gradient: 'linear-gradient(135deg, #0b1f3a 0%, #1a1a4e 50%, #0d1a3a 100%)',
     accent: '#00c853',
     title: 'Electrical & Industrial Solutions',
@@ -147,6 +157,25 @@ function HeroSlider() {
             opacity: i === current ? 1 : 0,
           }}
         >
+          {/* Photographic background (falls back to the gradient when absent) */}
+          {slide.image && (
+            <img
+              src={slide.image}
+              alt={slide.title}
+              className="absolute inset-0 w-full h-full object-cover"
+              loading={i === 0 ? 'eager' : 'lazy'}
+            />
+          )}
+          {/* Darkening overlay keeps the headline legible over any photo */}
+          {slide.image && (
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  'linear-gradient(to bottom, rgba(8,15,30,0.55), rgba(8,15,30,0.35), rgba(8,15,30,0.6))',
+              }}
+            />
+          )}
           {/* Decorative pattern overlay */}
           <div
             className="absolute inset-0 opacity-10"
@@ -261,7 +290,7 @@ const products = [
   {
     icon: '🧁',
     title: 'Food Ingredients',
-    desc: 'Chocolate, ice cream, bakery, and cake ingredients sourced globally.',
+    desc: 'Cocoa powder, milk & whey powders, chocolate, ice cream, bakery and cake ingredients sourced globally.',
   },
 ]
 
@@ -295,7 +324,11 @@ function HomePage() {
       <header className="bg-[#0b1f3a] sticky top-0 z-50 shadow-lg">
         <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <img src="/logo.png" alt="Ramadhan Group Logo" className="h-12 w-auto" />
+            <img
+              src="/logo.png"
+              alt="Ramadhan Group Logo"
+              className="h-11 w-auto rounded-lg bg-white p-1"
+            />
           </div>
           <nav className="hidden md:flex items-center gap-6">
             {['Home', 'About', 'Products', 'Services', 'Contact'].map((item) => (
@@ -523,7 +556,11 @@ function HomePage() {
       <footer className="bg-[#060f1e] text-gray-400 py-8">
         <div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <img src="/logo.png" alt="Ramadhan Group Logo" className="h-8 w-auto" />
+            <img
+              src="/logo.png"
+              alt="Ramadhan Group Logo"
+              className="h-9 w-auto rounded-lg bg-white p-1"
+            />
           </div>
           <p className="text-sm">
             © 2026 Ramadhan Group Import Export Co. Ltd. All Rights Reserved.
