@@ -115,6 +115,7 @@ const slides = [
     desc: 'Cocoa powder produced from carefully selected cocoa beans sourced from Ivory Coast and Ghana, ensuring rich flavor, excellent color and consistent quality.',
   },
   {
+    image: '/hero-milk.jpg',
     gradient: 'linear-gradient(135deg, #1e3a5c 0%, #4a6b8a 50%, #243f5e 100%)',
     accent: '#7eb8e0',
     title: 'Dairy Ingredients & Milk Powders',
