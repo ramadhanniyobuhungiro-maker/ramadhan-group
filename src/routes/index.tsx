@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
 export const Route = createFileRoute('/')({
   component: HomePage,
@@ -99,6 +99,163 @@ function ContactForm() {
   )
 }
 
+const slides = [
+  {
+    image: '/hero-agriculture.jpg',
+    gradient: 'linear-gradient(135deg, #0b3d1e 0%, #1e6f5c 50%, #0b2e1a 100%)',
+    accent: '#4caf74',
+    title: 'East African Premium Agricultural Products',
+    desc: 'Exporting fresh avocados, pineapples and agricultural products from Burundi and Tanzania to international markets.',
+  },
+  {
+    image: '/hero-cocoa.jpg',
+    gradient: 'linear-gradient(135deg, #3e1a00 0%, #7c3d0f 50%, #4a2000 100%)',
+    accent: '#d4956a',
+    title: 'Premium Cocoa Powder & Food Ingredients',
+    desc: 'Cocoa powder produced from carefully selected cocoa beans sourced from Ivory Coast and Ghana, ensuring rich flavor, excellent color and consistent quality.',
+  },
+  {
+    gradient: 'linear-gradient(135deg, #1e3a5c 0%, #4a6b8a 50%, #243f5e 100%)',
+    accent: '#7eb8e0',
+    title: 'Dairy Ingredients & Milk Powders',
+    desc: 'Supplying Full Cream Milk Powder, Skimmed Milk Powder, Whey Powder and Demineralized Whey Powder for dairy, bakery, confectionery and food processing industries worldwide.',
+  },
+  {
+    image: '/hero-construction.jpg',
+    gradient: 'linear-gradient(135deg, #0b1f3a 0%, #1e3a6e 50%, #0d2244 100%)',
+    accent: '#5b9bd5',
+    title: 'Turkish Construction Materials',
+    desc: 'Export of elevators, rebar steel (Fer à Béton), concrete products and modern building materials from Türkiye to Africa and worldwide.',
+  },
+  {
+    image: '/hero-electrical.jpg',
+    gradient: 'linear-gradient(135deg, #0b1f3a 0%, #1a1a4e 50%, #0d1a3a 100%)',
+    accent: '#00c853',
+    title: 'Electrical & Industrial Solutions',
+    desc: 'Transformers, electrical panels, modern lighting systems, low voltage and medium voltage products for industrial and infrastructure projects.',
+  },
+]
+
+function HeroSlider() {
+  const [current, setCurrent] = useState(0)
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      setCurrent((c) => (c + 1) % slides.length)
+    }, 5000)
+    return () => clearInterval(id)
+  }, [])
+
+  return (
+    <section id="home" className="relative overflow-hidden" style={{ height: '90vh' }}>
+      {slides.map((slide, i) => (
+        <div
+          key={i}
+          className="absolute inset-0 transition-opacity duration-1000"
+          style={{
+            background: slide.gradient,
+            opacity: i === current ? 1 : 0,
+          }}
+        >
+          {/* Photographic background (falls back to the gradient when absent) */}
+          {slide.image && (
+            <img
+              src={slide.image}
+              alt={slide.title}
+              className="absolute inset-0 w-full h-full object-cover"
+              loading={i === 0 ? 'eager' : 'lazy'}
+            />
+          )}
+          {/* Darkening overlay keeps the headline legible over any photo */}
+          {slide.image && (
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  'linear-gradient(to bottom, rgba(8,15,30,0.55), rgba(8,15,30,0.35), rgba(8,15,30,0.6))',
+              }}
+            />
+          )}
+          {/* Decorative pattern overlay */}
+          <div
+            className="absolute inset-0 opacity-10"
+            style={{
+              backgroundImage:
+                'radial-gradient(circle at 20% 50%, white 1px, transparent 1px), radial-gradient(circle at 80% 20%, white 1px, transparent 1px)',
+              backgroundSize: '60px 60px',
+            }}
+          />
+          <div className="absolute inset-0 flex items-center justify-center px-6">
+            <div
+              className="max-w-3xl text-center text-white rounded-2xl"
+              style={{ background: 'rgba(0,0,0,0.42)', padding: '48px 40px' }}
+            >
+              <h1 className="text-3xl md:text-5xl font-black mb-5 leading-tight">
+                {slide.title}
+              </h1>
+              <p className="text-base md:text-lg leading-relaxed mb-8 text-gray-200">
+                {slide.desc}
+              </p>
+              <a
+                href="#contact"
+                className="inline-block font-bold px-8 py-4 rounded-xl transition-colors text-white text-lg"
+                style={{ background: slide.accent }}
+              >
+                Request a Quote
+              </a>
+            </div>
+          </div>
+        </div>
+      ))}
+
+      {/* Dot navigation */}
+      <div className="absolute bottom-8 left-0 right-0 flex justify-center gap-3 z-10">
+        {slides.map((_, i) => (
+          <button
+            key={i}
+            onClick={() => setCurrent(i)}
+            className="w-3 h-3 rounded-full transition-all cursor-pointer"
+            style={{
+              background: i === current ? '#00c853' : 'rgba(255,255,255,0.5)',
+              transform: i === current ? 'scale(1.3)' : 'scale(1)',
+            }}
+            aria-label={`Go to slide ${i + 1}`}
+          />
+        ))}
+      </div>
+
+      {/* Wave transition to next section */}
+      <div
+        className="absolute bottom-0 left-0 right-0 h-12 bg-white"
+        style={{ clipPath: 'ellipse(55% 100% at 50% 100%)' }}
+      />
+    </section>
+  )
+}
+
+const whyChooseItems = [
+  {
+    icon: '🌐',
+    title: 'Global Trade Network',
+    desc: 'Connecting Africa, Türkiye, Europe, Middle East and international markets.',
+  },
+  {
+    icon: '🔒',
+    title: 'Reliable Sourcing',
+    desc: 'Direct access to trusted manufacturers and suppliers.',
+  },
+  {
+    icon: '✅',
+    title: 'Quality Assurance',
+    desc: 'Carefully selected products meeting international standards.',
+  },
+  {
+    icon: '💰',
+    title: 'Competitive Pricing',
+    desc: 'Cost-effective solutions for importers, distributors and wholesalers.',
+  },
+]
+
 const products = [
   {
     icon: '🏗️',
@@ -133,7 +290,7 @@ const products = [
   {
     icon: '🧁',
     title: 'Food Ingredients',
-    desc: 'Chocolate, ice cream, bakery, and cake ingredients sourced globally.',
+    desc: 'Cocoa powder, milk & whey powders, chocolate, ice cream, bakery and cake ingredients sourced globally.',
   },
 ]
 
@@ -167,7 +324,11 @@ function HomePage() {
       <header className="bg-[#0b1f3a] sticky top-0 z-50 shadow-lg">
         <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <img src="/logo.png" alt="Ramadhan Group Logo" className="h-12 w-auto" />
+            <img
+              src="/logo.png"
+              alt="Ramadhan Group Logo"
+              className="h-11 w-auto rounded-lg bg-white p-1"
+            />
           </div>
           <nav className="hidden md:flex items-center gap-6">
             {['Home', 'About', 'Products', 'Services', 'Contact'].map((item) => (
@@ -189,54 +350,8 @@ function HomePage() {
         </div>
       </header>
 
-      {/* Hero */}
-      <section
-        id="home"
-        className="relative overflow-hidden"
-        style={{
-          background: 'linear-gradient(135deg, #0b1f3a 0%, #1e6f5c 100%)',
-        }}
-      >
-        <div className="absolute inset-0 opacity-10">
-          <div
-            className="absolute inset-0"
-            style={{
-              backgroundImage:
-                'radial-gradient(circle at 20% 50%, white 1px, transparent 1px), radial-gradient(circle at 80% 20%, white 1px, transparent 1px)',
-              backgroundSize: '60px 60px',
-            }}
-          />
-        </div>
-        <div className="relative max-w-5xl mx-auto px-6 py-28 text-center text-white">
-          <div className="inline-block bg-green-500/20 border border-green-400/30 text-green-300 text-sm font-medium px-4 py-1.5 rounded-full mb-6">
-            Global Trade Partner
-          </div>
-          <h1 className="text-4xl md:text-6xl font-black leading-tight mb-6">
-            Ramadhan Group<br />
-            <span className="text-[#00c853]">Import Export</span> Co. Ltd
-          </h1>
-          <p className="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto mb-10">
-            Your trusted global partner in trade, import &amp; export solutions.
-            Connecting markets across continents with reliability and precision.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a
-              href="#contact"
-              className="bg-[#00c853] hover:bg-green-500 text-white font-bold px-8 py-4 rounded-xl transition-colors text-lg"
-            >
-              Request a Quote
-            </a>
-            <a
-              href="#products"
-              className="border-2 border-white/30 hover:border-white text-white font-bold px-8 py-4 rounded-xl transition-colors text-lg"
-            >
-              Our Products
-            </a>
-          </div>
-        </div>
-        <div className="absolute bottom-0 left-0 right-0 h-12 bg-white"
-          style={{ clipPath: 'ellipse(55% 100% at 50% 100%)' }} />
-      </section>
+      {/* Hero Slider */}
+      <HeroSlider />
 
       {/* About */}
       <section id="about" className="py-24 bg-white">
@@ -283,8 +398,38 @@ function HomePage() {
         </div>
       </section>
 
+      {/* Why Choose Us */}
+      <section className="py-20 bg-gray-50">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="text-center mb-14">
+            <div className="text-[#1e6f5c] font-semibold text-sm uppercase tracking-widest mb-3">
+              Our Strengths
+            </div>
+            <h2 className="text-3xl md:text-4xl font-black text-[#0b1f3a]">
+              Why Choose Ramadhan Group?
+            </h2>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {whyChooseItems.map((item) => (
+              <div
+                key={item.title}
+                className="bg-white rounded-2xl p-8 text-center border border-gray-100 hover:shadow-lg hover:-translate-y-1 transition-all"
+              >
+                <div className="text-4xl mb-4">{item.icon}</div>
+                <h3 className="font-bold text-[#0b1f3a] text-lg mb-2">
+                  {item.title}
+                </h3>
+                <p className="text-gray-500 text-sm leading-relaxed">
+                  {item.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Products */}
-      <section id="products" className="py-24 bg-gray-50">
+      <section id="products" className="py-24 bg-white">
         <div className="max-w-6xl mx-auto px-6">
           <div className="text-center mb-14">
             <div className="text-[#1e6f5c] font-semibold text-sm uppercase tracking-widest mb-3">
@@ -298,7 +443,7 @@ function HomePage() {
             {products.map((p) => (
               <div
                 key={p.title}
-                className="bg-white rounded-2xl p-6 border border-gray-100 hover:shadow-lg hover:-translate-y-1 transition-all"
+                className="bg-gray-50 rounded-2xl p-6 border border-gray-100 hover:shadow-lg hover:-translate-y-1 transition-all"
               >
                 <div className="text-3xl mb-4">{p.icon}</div>
                 <h3 className="font-bold text-[#0b1f3a] mb-2 text-lg">
@@ -312,7 +457,7 @@ function HomePage() {
       </section>
 
       {/* Services */}
-      <section id="services" className="py-24 bg-white">
+      <section id="services" className="py-24 bg-gray-50">
         <div className="max-w-6xl mx-auto px-6">
           <div className="text-center mb-14">
             <div className="text-[#1e6f5c] font-semibold text-sm uppercase tracking-widest mb-3">
@@ -326,7 +471,7 @@ function HomePage() {
             {services.map((s) => (
               <div
                 key={s.title}
-                className="flex gap-5 bg-gray-50 rounded-2xl p-6 border border-gray-100"
+                className="flex gap-5 bg-white rounded-2xl p-6 border border-gray-100 hover:shadow-md transition-all"
               >
                 <div className="text-3xl shrink-0">{s.icon}</div>
                 <div>
@@ -411,7 +556,11 @@ function HomePage() {
       <footer className="bg-[#060f1e] text-gray-400 py-8">
         <div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <img src="/logo.png" alt="Ramadhan Group Logo" className="h-8 w-auto" />
+            <img
+              src="/logo.png"
+              alt="Ramadhan Group Logo"
+              className="h-9 w-auto rounded-lg bg-white p-1"
+            />
           </div>
           <p className="text-sm">
             © 2026 Ramadhan Group Import Export Co. Ltd. All Rights Reserved.
